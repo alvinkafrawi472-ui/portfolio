@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@keyframes auroraShift {
+  0% {
+    transform: translate3d(-8%, -4%, 0) scale(1) rotate(0deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(8%, 4%, 0) scale(1.08) rotate(3deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-8%, -4%, 0) scale(1) rotate(0deg);
+    opacity: 0.65;
+  }
+}
+
+@keyframes waveFlow {
+  0% {
+    transform: translateX(-15%) skewY(-3deg) scaleY(1);
+  }
+  50% {
+    transform: translateX(12%) skewY(2deg) scaleY(1.12);
+  }
+  100% {
+    transform: translateX(-15%) skewY(-3deg) scaleY(1);
+  }
+}
+
+@keyframes floatSparkle {
+  0%, 100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-4px) scale(1.15) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+.animate-aurora {
+  animation: auroraShift 10s ease-in-out infinite;
+}
+
+.animate-wave-flow {
+  animation: waveFlow 9s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: floatSparkle 2.8s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars matching obsidian reference */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.45);
+}
